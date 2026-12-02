@@ -12,6 +12,7 @@
 
 #include "ScheduleManager.h"
 #include "GILRAII.h"
+#include "carbon_scheduler_version.h"
 
 //Types
 #include "PyTasklet.cpp"
@@ -1214,6 +1215,12 @@ PyMODINIT_FUNC CCP_CONCATENATE(PyInit__scheduler, CCP_BUILD_FLAVOR)(void)
     {
 		return nullptr;
     }
+
+	if ( PyModule_AddStringConstant( m, "__version__", CARBON_SCHEDULER_VERSION ) < 0 )
+	{
+		Py_DECREF( m );
+		return nullptr;
+	}
 
     Py_INCREF( &CallableWrapperType );
     if (PyModule_AddObject(m, "callable_wrapper", (PyObject*)&CallableWrapperType) < 0)

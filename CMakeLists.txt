@@ -5,6 +5,7 @@ include(cmake/CcpTargetConfigurations.cmake)
 include(cmake/CcpDocsGenerator.cmake)
 include(cmake/CcpPackageConfigHelpers.cmake)
 include(cmake/CcpBuildConfigurations.cmake)
+include(cmake/CcpVersionInfo.cmake)
 
 find_package(Python3 COMPONENTS Development Interpreter REQUIRED)
 find_package(greenlet CONFIG REQUIRED)
@@ -65,6 +66,8 @@ target_precompile_headers(Scheduler PRIVATE src/stdafx.h)
 set_target_properties(Scheduler PROPERTIES
     OUTPUT_NAME "_scheduler"
 )
+ccp_add_version_header(Scheduler NAME scheduler)
+list(APPEND PUBLIC_HEADER_FILES ${CARBON_SCHEDULER_VERSION_HEADER})
 if(MSVC)
     add_custom_command(
             TARGET Scheduler POST_BUILD
@@ -195,6 +198,7 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
         )
         # Install rule to ensure that our runtime and linker files are in the expected, platform-specific folders
         install(DIRECTORY include DESTINATION . FILES_MATCHING PATTERN "*.h")
+        install(FILES ${CARBON_SCHEDULER_VERSION_HEADER} DESTINATION include)
         install(DIRECTORY python/scheduler DESTINATION bin/python FILES_MATCHING PATTERN "*.py")
 
         install(
