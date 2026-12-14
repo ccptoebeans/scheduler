@@ -75,6 +75,8 @@ The documentation uses the Carbon documentation theme: `sphinx_rtd_theme` with t
 `doc/source/_static` and `doc/source/_templates`, matching the [Carbon Engine documentation](https://github.com/carbonengine/documentation)
 site. `doc/source/_static/carbon-tokens.css` is shared with that site and must stay identical to its
 `assets/css/carbon-tokens.css`.
+Every page leads back to the Carbon Engine documentation home page (`carbon_home` in `conf.py`): the Carbon logo,
+the first breadcrumb, the *Documentation home* sidebar link, and the top bar on small screens.
 
 ### Publishing the documentation
 

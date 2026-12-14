@@ -3,16 +3,18 @@
   Matches the sidebar of the Carbon overview site (carbonengine/documentation, _layouts/default.html).
   Links are root-relative because the overview site and every component's documentation are
   served from the same GitHub Pages host (e.g. /documentation/ and /scheduler/).
+  The Carbon logo goes to the Carbon Engine documentation home page, as it does on the overview site;
+  the component name goes to this component's front page.
 #}
 {% extends "!layout.html" %}
 
 {%- block sidebartitle %}
   {%- set _root_doc = root_doc|default(master_doc) %}
   {%- set _logo_url = logo_url|default(pathto('_static/' + (logo or ""), 1)) %}
-  <a href="{{ pathto(_root_doc) }}">
-    <img src="{{ _logo_url }}" class="logo" alt="Carbon"/>
+  <a href="{{ carbon_home }}" title="Carbon Engine documentation home">
+    <img src="{{ _logo_url }}" class="logo" alt="Carbon Engine documentation home"/>
   </a>
-  <div class="carbon-side-title">{{ carbon_component }}</div>
+  <div class="carbon-side-title"><a href="{{ pathto(_root_doc) }}">{{ carbon_component }}</a></div>
   {#- Filled in from the published versions.json by _static/carbon-versions.js. #}
   <div id="carbon-version-switcher" class="carbon-version-switcher" hidden>
     <label for="carbon-version-select">Version</label>
@@ -24,10 +26,18 @@
 {%- block menu %}
   <p class="caption" role="heading"><span class="caption-text">Carbon Engine</span></p>
   <ul>
-    <li class="toctree-l1"><a class="reference external" href="/documentation/">Documentation home</a></li>
-    <li class="toctree-l1"><a class="reference external" href="/documentation/components.html">Components</a></li>
+    <li class="toctree-l1"><a class="reference external" href="{{ carbon_home }}">Documentation home</a></li>
+    <li class="toctree-l1"><a class="reference external" href="{{ carbon_home }}components.html">Components</a></li>
     <li class="toctree-l1"><a class="reference external" href="/{{ carbon_component }}/versions.html">All {{ carbon_component }} versions</a></li>
   </ul>
   <p class="caption" role="heading"><span class="caption-text">{{ carbon_component }}</span></p>
   {{ super() }}
+{%- endblock %}
+
+{#- Small screens: the sidebar is collapsed, so the top bar also leads back to the home page. #}
+{%- block mobile_nav %}
+  <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+  <a href="{{ carbon_home }}">Carbon Engine</a>
+  <span class="carbon-nav-top-sep" aria-hidden="true">/</span>
+  <a href="{{ pathto(root_doc|default(master_doc)) }}">{{ carbon_component }}</a>
 {%- endblock %}

@@ -1,0 +1,19 @@
+{#-
+  Carbon documentation theme: breadcrumbs start at the Carbon Engine documentation home page,
+  then this component's front page, e.g.  Carbon Engine / scheduler / Guides / Basics
+#}
+{% extends "!breadcrumbs.html" %}
+
+{%- block breadcrumbs %}
+  {%- set _root_doc = root_doc|default(master_doc) %}
+  <li><a href="{{ carbon_home }}" class="carbon-crumb-home">Carbon Engine</a></li>
+  {%- if pagename == _root_doc %}
+    <li class="breadcrumb-item active">{{ carbon_component }}</li>
+  {%- else %}
+    <li class="breadcrumb-item"><a href="{{ pathto(_root_doc) }}">{{ carbon_component }}</a></li>
+    {%- for doc in parents %}
+      <li class="breadcrumb-item"><a href="{{ doc.link|e }}">{{ doc.title }}</a></li>
+    {%- endfor %}
+    <li class="breadcrumb-item active">{{ title }}</li>
+  {%- endif %}
+{%- endblock %}

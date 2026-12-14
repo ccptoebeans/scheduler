@@ -54,5 +54,7 @@ html_theme_options = {
 }
 html_context = {
     'carbon_component': carbon_component,
+    # The Carbon Engine documentation home page (carbonengine/documentation), on the same host.
+    'carbon_home': '/documentation/',
 }
 pygments_style = 'github-dark'
