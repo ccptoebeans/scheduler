@@ -68,6 +68,55 @@ a:hover { color: var(--carbon-link-hover); }
     letter-spacing: 0.04em;
 }
 
+/* Version switcher (filled in by carbon-versions.js; hidden until versions.json loads) */
+.carbon-version-switcher[hidden] {
+    display: none;
+}
+
+.carbon-version-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin: 0.25em 0 0.75em;
+    font-size: 0.85rem;
+}
+
+.carbon-version-switcher label {
+    margin: 0;
+    color: var(--carbon-on-dark-muted);
+    font-weight: normal;
+}
+
+.carbon-version-switcher select {
+    padding: 0.2em 0.4em;
+    border: 1px solid #3a4248;
+    border-radius: var(--carbon-radius);
+    background: var(--carbon-surface-darker);
+    color: var(--carbon-on-dark);
+    font: inherit;
+    cursor: pointer;
+}
+
+.carbon-version-switcher select:hover {
+    border-color: var(--carbon-on-dark-accent);
+}
+
+.carbon-version-switcher select:focus-visible {
+    outline: 2px solid var(--carbon-on-dark-accent);
+    outline-offset: 1px;
+}
+
+/* Shown at the top of a page from an older release or a pre-release */
+.carbon-version-notice {
+    margin: 0 0 1.5em;
+    padding: 0.75em 1em;
+    border-left: 4px solid var(--carbon-warning-border);
+    border-radius: var(--carbon-radius);
+    background: var(--carbon-warning-bg);
+    color: var(--carbon-text);
+}
+
 .wy-side-nav-search input[type="text"] {
     border: 1px solid #3a4248;
     border-radius: var(--carbon-radius);

@@ -19,6 +19,8 @@ The documentation is published at <https://carbonengine.github.io/scheduler/>, w
 Documentation for a specific release is available at `https://carbonengine.github.io/scheduler/<version tag>/`
 (e.g. `/v1.6.0/`), and all published versions are listed on the
 [versions page](https://carbonengine.github.io/scheduler/versions.html).
+The *Version* menu at the top of the sidebar switches between published versions, staying on the same page when it
+exists in the chosen version.
 The [Carbon Engine documentation](https://carbonengine.github.io/documentation/) links to the documentation of every component.
 
 Documentation provides:
@@ -84,6 +86,10 @@ parameter. Use *Dry run* to prepare the commit without pushing it.
 
 The `latest/` documentation is a copy of the highest semantic version published. Pre-release versions are published
 under their own tag, but do not replace `latest/` once a stable release exists.
+
+The sidebar's *Version* menu (`doc/source/_static/carbon-versions.js`) reads the published `versions.json` when a page
+loads, so documentation published for an older release also lists every release published after it. A local build has
+no `versions.json`, so the menu is hidden there.
 
 ## 🤝 Contributing
 

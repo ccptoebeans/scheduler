@@ -44,6 +44,8 @@ carbon_component = 'scheduler'
 
 html_static_path = ['_static']
 html_css_files = ['carbon-tokens.css', 'carbon.css']
+# Version switcher, filled in from the versions.json written when the docs are published.
+html_js_files = [('carbon-versions.js', {'defer': 'defer'})]
 html_logo = '_static/carbon_logo.png'
 html_favicon = '_static/carbon_favicon.png'
 html_title = f'{carbon_component} documentation'

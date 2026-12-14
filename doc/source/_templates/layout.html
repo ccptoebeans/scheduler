@@ -13,6 +13,11 @@
     <img src="{{ _logo_url }}" class="logo" alt="Carbon"/>
   </a>
   <div class="carbon-side-title">{{ carbon_component }}</div>
+  {#- Filled in from the published versions.json by _static/carbon-versions.js. #}
+  <div id="carbon-version-switcher" class="carbon-version-switcher" hidden>
+    <label for="carbon-version-select">Version</label>
+    <select id="carbon-version-select"></select>
+  </div>
   {%- include "searchbox.html" %}
 {%- endblock %}
 
