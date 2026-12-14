@@ -22,4 +22,5 @@ object Project : Project({
 
     buildType(PublishToPerforce)
     buildType(SyncToMirror)
+    buildType(PublishDocumentation)
 })
