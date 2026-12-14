@@ -1,0 +1,60 @@
+/*
+ * Carbon documentation theme: brand tokens.
+ *
+ * This file is shared by every Carbon documentation site and must stay byte-identical in all of them:
+ *   - carbonengine/documentation: assets/css/carbon-tokens.css (Jekyll overview site, the canonical copy)
+ *   - each component:             doc/source/_static/carbon-tokens.css (Sphinx docs)
+ * Change it here first, then copy it to the components.
+ *
+ * Colours follow the Carbon brand palette used on https://fenris.com/carbon.
+ * Text colour pairs below meet WCAG AA (4.5:1) contrast.
+ */
+:root {
+    /* Brand palette */
+    --carbon-ink: #191e22;
+    --carbon-ink-dark: #121313;
+    --carbon-cyan: #62fef3;
+    --carbon-cyan-pale: #d7fbff;
+    --carbon-red: #d72027;
+    --carbon-yellow: #fbaf00;
+    --carbon-muted: #b0b0b0;
+    --carbon-white: #ffffff;
+
+    /* Dark surfaces: sidebar, header, code blocks */
+    --carbon-surface-dark: var(--carbon-ink);
+    --carbon-surface-darker: var(--carbon-ink-dark);
+    --carbon-on-dark: #d9dde0;            /* 12.3:1 on ink */
+    --carbon-on-dark-muted: var(--carbon-muted);
+    --carbon-on-dark-accent: var(--carbon-cyan);
+    --carbon-on-dark-hover: rgba(255, 255, 255, 0.06);
+    --carbon-on-dark-current: rgba(98, 254, 243, 0.10);
+
+    /* Light surfaces: reading area */
+    --carbon-surface: var(--carbon-white);
+    --carbon-surface-subtle: #f4f6f7;
+    --carbon-border: #dde2e5;
+    --carbon-text: var(--carbon-ink);    /* 16.8:1 on white */
+    --carbon-text-secondary: #5c6670;    /* 5.9:1 on white */
+    --carbon-link: #00777a;              /* 5.4:1 on white; cyan itself is too light for light backgrounds */
+    --carbon-link-hover: #005e61;
+    --carbon-accent: var(--carbon-red);
+
+    /* Callouts */
+    --carbon-note-bg: var(--carbon-cyan-pale);
+    --carbon-note-border: #00a7a0;
+    --carbon-warning-bg: #fff4d6;
+    --carbon-warning-border: var(--carbon-yellow);
+    --carbon-danger-bg: #fde8e9;
+    --carbon-danger-border: var(--carbon-red);
+
+    /* Type */
+    --carbon-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --carbon-font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --carbon-font-size: 16px;
+    --carbon-line-height: 1.6;
+
+    /* Layout */
+    --carbon-sidebar-width: 300px;
+    --carbon-content-max-width: 900px;
+    --carbon-radius: 4px;
+}

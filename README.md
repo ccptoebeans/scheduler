@@ -69,6 +69,11 @@ Entry point for the documentation is `documentation/index.html`.
 
 Documentation can be built using either .rst (restructuredText) or .md (markdown) files as sources.
 
+The documentation uses the Carbon documentation theme: `sphinx_rtd_theme` with the Carbon branding in
+`doc/source/_static` and `doc/source/_templates`, matching the [Carbon Engine documentation](https://github.com/carbonengine/documentation)
+site. `doc/source/_static/carbon-tokens.css` is shared with that site and must stay identical to its
+`assets/css/carbon-tokens.css`.
+
 ### Publishing the documentation
 
 The TeamCity build *Publish Documentation to GitHub Pages* (`.teamcity/_Self.kt/buildTypes/PublishDocumentation.kt`)

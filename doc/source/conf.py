@@ -34,3 +34,23 @@ exclude_patterns = []
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'sphinx_rtd_theme'
+
+# -- Carbon documentation theme ----------------------------------------------
+# sphinx_rtd_theme with Carbon branding, matching the Carbon overview site
+# (https://github.com/carbonengine/documentation). _static/carbon-tokens.css is shared with that site
+# and must stay identical to its assets/css/carbon-tokens.css.
+
+carbon_component = 'scheduler'
+
+html_static_path = ['_static']
+html_css_files = ['carbon-tokens.css', 'carbon.css']
+html_logo = '_static/carbon_logo.png'
+html_favicon = '_static/carbon_favicon.png'
+html_title = f'{carbon_component} documentation'
+html_theme_options = {
+    'logo_only': True,
+}
+html_context = {
+    'carbon_component': carbon_component,
+}
+pygments_style = 'github-dark'

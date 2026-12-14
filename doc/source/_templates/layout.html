@@ -1,0 +1,28 @@
+{#
+  Carbon documentation theme: sphinx_rtd_theme layout with Carbon branding.
+  Matches the sidebar of the Carbon overview site (carbonengine/documentation, _layouts/default.html).
+  Links are root-relative because the overview site and every component's documentation are
+  served from the same GitHub Pages host (e.g. /documentation/ and /scheduler/).
+#}
+{% extends "!layout.html" %}
+
+{%- block sidebartitle %}
+  {%- set _root_doc = root_doc|default(master_doc) %}
+  {%- set _logo_url = logo_url|default(pathto('_static/' + (logo or ""), 1)) %}
+  <a href="{{ pathto(_root_doc) }}">
+    <img src="{{ _logo_url }}" class="logo" alt="Carbon"/>
+  </a>
+  <div class="carbon-side-title">{{ carbon_component }}</div>
+  {%- include "searchbox.html" %}
+{%- endblock %}
+
+{%- block menu %}
+  <p class="caption" role="heading"><span class="caption-text">Carbon Engine</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external" href="/documentation/">Documentation home</a></li>
+    <li class="toctree-l1"><a class="reference external" href="/documentation/components.html">Components</a></li>
+    <li class="toctree-l1"><a class="reference external" href="/{{ carbon_component }}/versions.html">All {{ carbon_component }} versions</a></li>
+  </ul>
+  <p class="caption" role="heading"><span class="caption-text">{{ carbon_component }}</span></p>
+  {{ super() }}
+{%- endblock %}

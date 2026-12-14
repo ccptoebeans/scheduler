@@ -1,0 +1,252 @@
+/*
+ * Carbon documentation theme: component documentation (Sphinx, on top of sphinx_rtd_theme).
+ *
+ * Matches the Carbon overview site (carbonengine/documentation, assets/css/carbon.css): same
+ * sidebar, typography, links, tables, code blocks and callouts. Colours and fonts come from
+ * carbon-tokens.css, which is identical in both.
+ *
+ * sphinx_rtd_theme styles its navigation with long, highly specific selectors (and uses
+ * !important on its buttons), so a few rules below need !important to take effect.
+ */
+
+/* ---- Base ---- */
+
+body,
+.wy-body-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content {
+    background: var(--carbon-surface);
+}
+
+body {
+    font-family: var(--carbon-font);
+    font-size: var(--carbon-font-size);
+    line-height: var(--carbon-line-height);
+    color: var(--carbon-text);
+}
+
+h1, h2, h3, h4, h5, h6, legend,
+.rst-content .toctree-wrapper > p.caption {
+    font-family: var(--carbon-font);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--carbon-text);
+}
+
+.wy-nav-content {
+    max-width: var(--carbon-content-max-width);
+}
+
+a { color: var(--carbon-link); }
+a:visited { color: var(--carbon-link); }
+a:hover { color: var(--carbon-link-hover); }
+.rst-content a { text-decoration: underline; text-underline-offset: 2px; }
+.rst-content a.headerlink, .rst-content .wy-breadcrumbs a, .rst-content a.btn { text-decoration: none; }
+
+/* ---- Sidebar ---- */
+
+.wy-nav-side { background: var(--carbon-surface-dark); }
+
+.wy-side-nav-search {
+    background: var(--carbon-surface-darker);
+    border-bottom: 3px solid var(--carbon-accent);
+    padding: 1.25em 1em 1em;
+}
+
+.wy-side-nav-search > a img.logo {
+    width: 160px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.carbon-side-title {
+    margin: 0.75em 0 0.25em;
+    color: var(--carbon-white);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.wy-side-nav-search input[type="text"] {
+    border: 1px solid #3a4248;
+    border-radius: var(--carbon-radius);
+    background: var(--carbon-white);
+    color: var(--carbon-text);
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+    margin-top: 1.5em;
+    padding: 0 1.618em;
+    color: var(--carbon-on-dark-accent);
+    font-family: var(--carbon-font);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 2;
+}
+
+.wy-menu-vertical a,
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current li a,
+.wy-menu-vertical li.on a {
+    color: var(--carbon-on-dark) !important;
+    background: transparent !important;
+    border-right: 0 !important;
+    border-left: 3px solid transparent;
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.current li {
+    background: transparent;
+}
+
+.wy-menu-vertical a:hover,
+.wy-menu-vertical li.current a:hover,
+.wy-menu-vertical li.current li a:hover {
+    background: var(--carbon-on-dark-hover) !important;
+    color: var(--carbon-white) !important;
+}
+
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.current li.current > a,
+.wy-menu-vertical a.current {
+    background: var(--carbon-on-dark-current) !important;
+    border-left-color: var(--carbon-on-dark-accent);
+    color: var(--carbon-white) !important;
+    font-weight: 600;
+}
+
+.wy-menu-vertical li button.toctree-expand,
+.wy-menu-vertical li.current > a button.toctree-expand,
+.wy-menu-vertical li.current li button.toctree-expand {
+    color: var(--carbon-on-dark-muted);
+}
+
+.wy-menu-vertical a:focus-visible { outline: 2px solid var(--carbon-on-dark-accent); outline-offset: -2px; }
+
+/* Mobile top bar */
+.wy-nav-top { background: var(--carbon-surface-darker); }
+.wy-nav-top a, .wy-nav-top a:visited { color: var(--carbon-white); }
+
+/* ---- Content typography ---- */
+
+.rst-content h1 {
+    font-size: 2rem;
+    padding-bottom: 0.3em;
+    border-bottom: 3px solid var(--carbon-accent);
+}
+.rst-content h2 {
+    font-size: 1.5rem;
+    margin-top: 1.5em;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid var(--carbon-border);
+}
+.rst-content h3 { font-size: 1.25rem; margin-top: 1.25em; }
+.rst-content h4 { font-size: 1.0625rem; }
+
+.rst-content hr, hr { border-top-color: var(--carbon-border); }
+
+/* Inline code */
+.rst-content code.literal,
+.rst-content tt.literal,
+.rst-content code {
+    font-family: var(--carbon-font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--carbon-border);
+    border-radius: var(--carbon-radius);
+    background: var(--carbon-surface-subtle);
+    color: var(--carbon-text);
+}
+.rst-content a code.literal,
+.rst-content code.xref { color: inherit; font-weight: 600; }
+
+/* Code blocks (Pygments "github-dark", same as the overview site's syntax.css) */
+.rst-content div[class^="highlight"],
+.rst-content pre.literal-block {
+    border: 0;
+    border-left: 3px solid var(--carbon-accent);
+    border-radius: var(--carbon-radius);
+    background: var(--carbon-surface-darker);
+}
+.rst-content .highlight,
+.rst-content div[class^="highlight"] pre {
+    background: var(--carbon-surface-darker);
+}
+.rst-content div[class^="highlight"] pre,
+.rst-content pre.literal-block {
+    font-family: var(--carbon-font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding: 0.9em 1.1em;
+    color: #e6edf3;
+}
+
+/* Tables */
+.rst-content table.docutils,
+.wy-table-bordered-all { border-color: var(--carbon-border); }
+.rst-content table.docutils td,
+.rst-content table.docutils th,
+.wy-table-bordered-all td { border-color: var(--carbon-border); }
+.rst-content table.docutils thead th,
+.rst-content table.docutils th {
+    background: var(--carbon-surface-dark);
+    color: var(--carbon-white);
+    font-weight: 600;
+}
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td,
+.wy-table-backed,
+.wy-table-odd td,
+.wy-table-striped tr:nth-child(2n-1) td { background-color: var(--carbon-surface-subtle); }
+
+/* Callouts: same look as blockquotes on the overview site */
+.rst-content .admonition,
+.rst-content .note, .rst-content .hint, .rst-content .tip, .rst-content .important, .rst-content .seealso {
+    background: var(--carbon-note-bg);
+    border-left: 4px solid var(--carbon-note-border);
+    border-radius: 0 var(--carbon-radius) var(--carbon-radius) 0;
+}
+.rst-content .warning, .rst-content .attention, .rst-content .caution {
+    background: var(--carbon-warning-bg);
+    border-left-color: var(--carbon-warning-border);
+}
+.rst-content .danger, .rst-content .error {
+    background: var(--carbon-danger-bg);
+    border-left-color: var(--carbon-danger-border);
+}
+.rst-content .admonition-title,
+.rst-content .admonition .admonition-title,
+.rst-content .note .admonition-title, .rst-content .hint .admonition-title, .rst-content .tip .admonition-title,
+.rst-content .important .admonition-title, .rst-content .seealso .admonition-title,
+.rst-content .warning .admonition-title, .rst-content .attention .admonition-title, .rst-content .caution .admonition-title,
+.rst-content .danger .admonition-title, .rst-content .error .admonition-title {
+    background: transparent;
+    color: var(--carbon-text);
+    font-weight: 700;
+    padding-left: 0;
+}
+
+/* API signatures (autodoc / breathe) */
+html.writer-html4 .rst-content dl:not(.docutils) > dt,
+html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt {
+    background: var(--carbon-surface-subtle);
+    color: var(--carbon-text);
+    border-top: 3px solid var(--carbon-note-border);
+    font-family: var(--carbon-font-mono);
+}
+
+/* Previous / next buttons */
+.btn-neutral {
+    background-color: var(--carbon-surface-dark) !important;
+    color: var(--carbon-white) !important;
+    border-radius: var(--carbon-radius);
+}
+.btn-neutral:hover { background-color: var(--carbon-surface-darker) !important; }
+.btn-neutral:visited { color: var(--carbon-white) !important; }
+
+footer { color: var(--carbon-text-secondary); }
