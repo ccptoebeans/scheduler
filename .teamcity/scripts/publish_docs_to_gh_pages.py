@@ -204,7 +204,7 @@ def main(argv=None):
     parser.add_argument("--component", required=True, help="Component name, used in page titles")
     parser.add_argument("--repository", help="GitHub repository to publish to, e.g. carbonengine/scheduler")
     parser.add_argument("--remote-url", help="Git URL to publish to; overrides --repository (useful for local testing)")
-    parser.add_argument("--branch", default="gh-pages", help="Branch GitHub Pages is served from (default: gh-pages)")
+    parser.add_argument("--branch", default="docs", help="Branch GitHub Pages is served from (default: docs)")
     parser.add_argument("--version", default="", help="Version to publish as. Defaults to the tag in --ref-name")
     parser.add_argument("--ref-name", default="", help="Git ref the build ran on, e.g. tags/v1.6.0 or refs/tags/v1.6.0")
     parser.add_argument("--work-dir", type=Path, help="Where to check out the pages branch (default: a temp dir)")
@@ -220,7 +220,7 @@ def main(argv=None):
     remote_url = args.remote_url or f"https://github.com/{args.repository}.git"
     env = git_env(os.environ.get("GITHUB_TOKEN", ""))
 
-    work_dir = args.work_dir or Path(tempfile.mkdtemp(prefix="gh-pages-"))
+    work_dir = args.work_dir or Path(tempfile.mkdtemp(prefix="docs-pages-"))
     if work_dir.exists() and any(work_dir.iterdir()):
         raise SystemExit(f"error: work dir {work_dir} is not empty")
 
