@@ -62,18 +62,17 @@
         select.appendChild(option);
     }
 
-    function showNotice(componentRoot, component, current, latest, versions, page) {
+    function showNotice(componentRoot, component, current, latest, page) {
         var content = document.querySelector(".rst-content");
         if (!content || current === LATEST || current === latest) {
             return;
         }
-        var newer = versions.indexOf(current) < versions.indexOf(latest);
         var notice = document.createElement("div");
         notice.className = "carbon-version-notice";
         notice.setAttribute("role", "note");
         notice.appendChild(document.createTextNode(
             "You are viewing the documentation for " + component + " " + current + ", " +
-            (newer ? "a pre-release" : "an older release") + ". "));
+            "which is not the latest release. "));
         var link = document.createElement("a");
         link.href = new URL(LATEST + "/", componentRoot).href;
         link.textContent = "Go to the latest release (" + latest + ")";
@@ -121,7 +120,7 @@
                 });
                 container.hidden = false;
 
-                showNotice(componentRoot, data.component || "", current, latest, versions, page);
+                showNotice(componentRoot, data.component || "", current, latest, page);
             })
             .catch(function () {
                 // Leave the switcher hidden; the "All versions" link still works.
