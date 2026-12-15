@@ -6,8 +6,7 @@
  * The list is read at page load rather than baked into each build, so documentation published
  * for an older release still offers every release published after it.
  *
- * Without versions.json (a local build, or JavaScript disabled) the switcher stays hidden and the
- * "All versions" link in the sidebar is the way to reach other versions.
+ * Without versions.json (a local build, or JavaScript disabled) the switcher stays hidden.
  */
 (function () {
     "use strict";
@@ -123,7 +122,7 @@
                 showNotice(componentRoot, data.component || "", current, latest, page);
             })
             .catch(function () {
-                // Leave the switcher hidden; the "All versions" link still works.
+                // Leave the switcher hidden.
             });
     }
 

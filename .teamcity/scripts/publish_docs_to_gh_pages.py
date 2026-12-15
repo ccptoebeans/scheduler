@@ -7,8 +7,7 @@ The resulting layout of the pages branch is:
     /index.html          redirects to latest/
     /latest/             copy of the highest version published, by natural sort of the names
     /<version>/          documentation for that version, named after its tag, e.g. /v1.6.0/
-    /versions.json       machine readable list of published versions
-    /versions.html       human readable list of published versions
+    /versions.json       list of published versions, read by the documentation's version menu
     /.nojekyll           stops GitHub Pages from dropping Sphinx's _static/ etc.
 
 Tag names are not interpreted: naming tags consistently is up to whoever creates them. Versions
@@ -40,7 +39,7 @@ IGNORED_BUILD_FILES = (".doctrees", ".buildinfo")
 
 # Names in the pages branch that are not versions
 LATEST_DIR = "latest"
-RESERVED_NAMES = (LATEST_DIR, "index.html", "versions.html", "versions.json")
+RESERVED_NAMES = (LATEST_DIR, "index.html", "versions.json")
 
 TAG_PREFIXES = ("refs/tags/", "tags/")
 
@@ -158,29 +157,6 @@ def redirect_page(target, title):
 """
 
 
-def versions_page(component, versions, latest):
-    items = []
-    for version in versions:
-        label = html.escape(version)
-        suffix = " (latest)" if version == latest else ""
-        items.append(f'    <li><a href="{label}/">{label}</a>{suffix}</li>')
-    title = html.escape(f"{component} documentation versions")
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>{title}</title>
-</head>
-<body>
-  <h1>{title}</h1>
-  <ul>
-{chr(10).join(items)}
-  </ul>
-</body>
-</html>
-"""
-
-
 def update_site(site_dir, docs_dir, version, component):
     copy_docs(docs_dir, site_dir / version)
 
@@ -190,7 +166,6 @@ def update_site(site_dir, docs_dir, version, component):
 
     (site_dir / ".nojekyll").touch()
     (site_dir / "index.html").write_text(redirect_page("latest/", f"{component} documentation"), encoding="utf-8")
-    (site_dir / "versions.html").write_text(versions_page(component, versions, latest), encoding="utf-8")
     (site_dir / "versions.json").write_text(
         json.dumps({"component": component, "latest": latest, "versions": versions}, indent=2) + "\n",
         encoding="utf-8",

@@ -17,9 +17,7 @@ Build using provided `CMakeLists` in the repository root.
 
 The documentation is published at <https://carbonengine.github.io/scheduler/>, which always shows the latest release.
 Documentation for a specific release is available at `https://carbonengine.github.io/scheduler/<version tag>/`
-(e.g. `/v1.6.0/`), and all published versions are listed on the
-[versions page](https://carbonengine.github.io/scheduler/versions.html).
-The *Version* menu at the top of the sidebar switches between published versions, staying on the same page when it
+(e.g. `/v1.6.0/`). The *Version* menu at the top of the sidebar switches between published versions, staying on the same page when it
 exists in the chosen version.
 The [Carbon Engine documentation](https://carbonengine.github.io/documentation/) links to the documentation of every component.
 
